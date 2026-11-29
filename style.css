@@ -219,3 +219,4 @@ footer .th{color:#ffc857!important}
 .fcopy{color:#9fb3d3!important}
 footer .tm b,footer b{color:#fff!important}footer .tm .ic.c{color:#9cc2f5!important}
 .ban h2,.ban h3,.ban .st,main .ban h2{color:#fff!important}.ban p{color:#dbe6f7!important}.ban .st::after{background:linear-gradient(90deg,#ffc857,#fff)}
+html[data-theme=dark] .cap,html[data-theme=light] .cap{color:var(--ac)!important}
