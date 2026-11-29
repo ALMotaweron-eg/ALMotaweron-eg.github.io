@@ -9,7 +9,7 @@ g('site_content?select=key,value').then(function(rows){
  if(w){if(w.charAt(0)==='0')w='2'+w;document.querySelectorAll('a[href*="wa.me/"]').forEach(function(a){a.href='https://wa.me/'+w})}
 });
 var slug=location.pathname.split('/').pop().replace('.html','');
-var cats=['pumping-inverter','off-grid-inverter','pumps','cables','panels','batteries','combiner-boxes','mounting-structure'];
+var cats=['pumping-inverter','off-grid-inverter','pumps','cables','panels','batteries','combiner-boxes','mounting-structure','pipes'];
 if(cats.indexOf(slug)<0)return;
 g('products?select=*&visible=eq.true&category=eq.'+slug+'&order=sort.asc,created_at.asc').then(function(ps){
  if(!ps.length)return;
