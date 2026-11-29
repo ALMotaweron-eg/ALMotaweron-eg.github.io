@@ -1,0 +1,43 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>لوحة التحكم | المطورون للطاقة الشمسية</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#0b2a3c;color:#10222e;line-height:1.6}
+.w{max-width:760px;margin:0 auto;padding:16px}h1{color:#fff;font-size:1.3rem}
+.c{background:#fff;border-radius:14px;padding:16px;margin:12px 0}
+label{display:block;font-weight:bold;margin:10px 0 4px}input,select,textarea{width:100%;padding:10px;border:1px solid #b9c7cf;border-radius:8px;font:inherit}
+button{background:#0f7a86;color:#fff;border:0;border-radius:8px;padding:10px 16px;font:inherit;cursor:pointer;margin:8px 4px 0 0}button.g{background:#6b7c86}button.r{background:#b3372f}
+.row{display:flex;gap:10px;align-items:center;border-bottom:1px solid #e1e8ec;padding:10px 0}.row img{width:56px;height:56px;object-fit:contain;background:#f1f5f7;border-radius:8px}.row div{flex:1}
+.m{color:#0f7a86;font-weight:bold}.hid{opacity:.5}a{color:#bfe}
+</style></head><body><div class="w">
+<h1>لوحة تحكم المطورون للطاقة الشمسية</h1>
+<div id="login" class="c"><label>البريد الإلكتروني</label><input id="em" type="email" dir="ltr"><label>كلمة المرور</label><input id="pw" type="password" dir="ltr"><button onclick="login()">دخول</button><div id="le" class="m"></div></div>
+<div id="app" style="display:none">
+<div class="c"><b>إعدادات الموقع</b><label>رقم الواتساب (مثال 01061032953)</label><input id="wa" dir="ltr"><button onclick="saveWa()">حفظ الرقم</button> <span id="ws" class="m"></span></div>
+<div class="c"><b id="ft">إضافة موديل / منتج</b><input type="hidden" id="eid">
+<label>القسم</label><select id="cat"><option value="pumping-inverter">Pumping Inverter</option><option value="off-grid-inverter">Off Grid Inverter</option><option value="pumps">طلمبات</option><option value="cables">كابلات</option><option value="panels">ألواح</option><option value="batteries">بطاريات</option><option value="combiner-boxes">كومباينر بوكس</option><option value="mounting-structure">Mounting Structure (شاسيه)</option></select>
+<label>البراند</label><input id="br"><label>اسم الموديل</label><input id="nm"><label>تفاصيل (اختياري)</label><textarea id="dt" rows="3"></textarea>
+<label>صورة (اختياري)</label><input id="im" type="file" accept="image/*"><div id="cur" class="m"></div>
+<button onclick="save()">حفظ</button><button class="g" onclick="reset()">مسح</button> <span id="fs" class="m"></span></div>
+<div class="c"><b>المنتجات المضافة</b><div id="list"></div></div>
+<button class="g" onclick="logout()">تسجيل خروج</button></div>
+<p><a href="index.html">رجوع للموقع</a></p></div>
+<script>
+var U='https://zlvgjtzfquvpjfrzmurd.supabase.co',K='sb_publishable_Gj2F1b_WoVCkqIcYVNlH4g_JofS8usQ',T=null,curImg='';
+function $(i){return document.getElementById(i)}
+function H(j){var h={apikey:K,Authorization:'Bearer '+(T||K)};if(j)h['Content-Type']='application/json';return h}
+function login(){fetch(U+'/auth/v1/token?grant_type=password',{method:'POST',headers:{apikey:K,'Content-Type':'application/json'},body:JSON.stringify({email:$('em').value.trim(),password:$('pw').value})}).then(r=>r.json()).then(d=>{if(d.access_token){T=d.access_token;sessionStorage.setItem('t',T);start()}else $('le').textContent='بيانات الدخول غير صحيحة'}).catch(()=>$('le').textContent='خطأ في الاتصال')}
+function logout(){sessionStorage.removeItem('t');location.reload()}
+function start(){$('login').style.display='none';$('app').style.display='block';load();fetch(U+'/rest/v1/site_content?key=eq.whatsapp',{headers:H()}).then(r=>r.json()).then(r=>{if(r[0])$('wa').value=r[0].value})}
+function saveWa(){fetch(U+'/rest/v1/site_content?on_conflict=key',{method:'POST',headers:Object.assign(H(1),{Prefer:'resolution=merge-duplicates'}),body:JSON.stringify({key:'whatsapp',value:$('wa').value.trim()})}).then(r=>{$('ws').textContent=r.ok?'تم الحفظ':'فشل الحفظ (سجلي دخول تاني)'})}
+function load(){fetch(U+'/rest/v1/products?select=*&order=created_at.desc',{headers:H()}).then(r=>{if(r.status==401){logout();return[]}return r.json()}).then(ps=>{window.P=ps;$('list').innerHTML='';ps.forEach(p=>{var d=document.createElement('div');d.className='row'+(p.visible?'':' hid');d.innerHTML='<img src="'+(p.image_url||'')+'" alt=""><div><b></b><br><small></small></div>';d.querySelector('b').textContent=p.name;d.querySelector('small').textContent=p.category+' | '+(p.brand||'');
+var b1=document.createElement('button');b1.textContent='تعديل';b1.onclick=()=>edit(p.id);var b2=document.createElement('button');b2.className='g';b2.textContent=p.visible?'إخفاء':'إظهار';b2.onclick=()=>upd(p.id,{visible:!p.visible});var b3=document.createElement('button');b3.className='r';b3.textContent='حذف';b3.onclick=()=>{if(confirm('حذف؟'))fetch(U+'/rest/v1/products?id=eq.'+p.id,{method:'DELETE',headers:H()}).then(load)};d.append(b1,b2,b3);$('list').appendChild(d)});if(!ps.length)$('list').textContent='لا يوجد منتجات مضافة بعد'})}
+function upd(id,o){fetch(U+'/rest/v1/products?id=eq.'+id,{method:'PATCH',headers:H(1),body:JSON.stringify(o)}).then(load)}
+function edit(id){var p=P.find(x=>x.id==id);$('eid').value=id;$('cat').value=p.category;$('br').value=p.brand||'';$('nm').value=p.name;$('dt').value=p.details||'';curImg=p.image_url||'';$('cur').textContent=curImg?'فيه صورة حالياً (اختاري صورة جديدة لو عايزة تغيريها)':'';$('ft').textContent='تعديل منتج';scrollTo(0,0)}
+function reset(){$('eid').value='';$('br').value='';$('nm').value='';$('dt').value='';$('im').value='';curImg='';$('cur').textContent='';$('ft').textContent='إضافة موديل / منتج'}
+async function save(){if(!$('nm').value.trim()){$('fs').textContent='اكتبي اسم الموديل';return}
+$('fs').textContent='جاري الحفظ...';var url=curImg,f=$('im').files[0];
+if(f){var ext=(f.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'');var path=Date.now()+'.'+ext;var r=await fetch(U+'/storage/v1/object/product-images/'+path,{method:'POST',headers:{apikey:K,Authorization:'Bearer '+T,'Content-Type':f.type},body:f});if(!r.ok){$('fs').textContent='فشل رفع الصورة';return}url=U+'/storage/v1/object/public/product-images/'+path}
+var o={category:$('cat').value,brand:$('br').value.trim(),name:$('nm').value.trim(),details:$('dt').value.trim(),image_url:url||null};var id=$('eid').value;
+var r2=await fetch(U+'/rest/v1/products'+(id?'?id=eq.'+id:''),{method:id?'PATCH':'POST',headers:H(1),body:JSON.stringify(o)});
+if(r2.ok){$('fs').textContent='تم الحفظ';reset();load()}else $('fs').textContent='فشل الحفظ'}
+T=sessionStorage.getItem('t');if(T)start();
+</script><script src="loader.js" defer></script></body></html>
