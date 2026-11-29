@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>لوحة التحكم | المطورون للطاقة الشمسية</title>
-<style>
+<script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("theme2")||"dark")}catch(e){}</script><style>
 :root{--pri:#16408f;--pri2:#3b7be0;--bg:#0b1424;--card:#13203a;--bd:#243a63;--mut:#9fb0c7;--acc:#1b2f55;--fg:#e6eef8}
 *{box-sizing:border-box}body{margin:0;font-family:Cairo,Tahoma,Arial,sans-serif;background:var(--bg);color:var(--fg);line-height:1.6}
 .top{height:58px;border-bottom:1px solid var(--bd);display:flex;align-items:center;gap:10px;padding:0 16px;background:var(--card);position:sticky;top:0;z-index:6}
@@ -16,6 +16,7 @@ button.r{background:var(--card);border:1px solid #efc4c4;color:#b42525;box-shado
 #login{max-width:420px;margin:12vh auto;padding:28px;border-radius:20px}#login h2{text-align:center;margin:0 0 4px}#login .sb{text-align:center;color:var(--mut);margin:0 0 8px}#login button{width:100%;margin:18px 0 0}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border-bottom:1px solid var(--bd);padding:10px 0}.row img{width:56px;height:56px;object-fit:contain;background:var(--bg);border-radius:10px}.row div{flex:1;min-width:120px}.row button{margin:0}
 .m{color:var(--pri2);font-weight:700}.hid{opacity:.5}a{color:var(--pri2)}
+html[data-theme=light]{--bg:#f3f6fc;--card:#fff;--bd:#d5deee;--mut:#4a5b78;--acc:#eaf0fb;--fg:#0a1e45;--pri2:#1b4f9c}html[data-theme=light] button.r:hover{background:#fdeaea}html[data-theme=light] .top .lg{color:#fff}
 </style></head><body><div class="top"><span class="lg">M</span><span><b>المطورون للطاقة الشمسية</b><small>لوحة التحكم</small></span><span class="sp"></span><a href="index.html">رجوع للموقع</a></div><main>
 <div id="login" class="c"><h2>تسجيل الدخول</h2><p class="sb">لوحة تحكم الموقع</p><label>البريد الإلكتروني</label><input id="em" type="email" dir="ltr"><label>كلمة المرور</label><input id="pw" type="password" dir="ltr"><button onclick="login()">دخول</button><div id="le" class="m"></div></div>
 <div id="app" style="display:none"><div class="ph"><h2>لوحة التحكم</h2><p>إدارة رقم الواتساب والموديلات</p></div>
